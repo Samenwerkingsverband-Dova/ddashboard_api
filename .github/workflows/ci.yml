@@ -39,7 +39,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/stichting-crow/dashboarddeelmobiliteit-api
+          images: ghcr.io/samenwerkingsverband-dova/ddashboard_api
           tags: |
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' }}
             type=sha,format=long
@@ -56,5 +56,5 @@ jobs:
         run: |
           echo "### Docker image" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          echo "ghcr.io/stichting-crow/dashboarddeelmobiliteit-api:${{ steps.meta.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "ghcr.io/samenwerkingsverband-dova/ddashboard_api:${{ steps.meta.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
