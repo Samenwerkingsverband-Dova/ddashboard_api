@@ -1,4 +1,3 @@
-import jwt
 from fastapi import Depends, HTTPException, Request
 from fastapi.responses import JSONResponse
 from typing_extensions import Annotated
@@ -6,24 +5,22 @@ from typing import Any
 
 import access_control
 from core.database import get_conn, get_timescaledb_conn
+from core.jwt_auth import TokenError, verify_authorization_header
 
 UNAUTHORIZED_MESSAGE = "You are not authorized (no token or invalid token is present)."
 
 
 def get_username_from_request(request: Request):
-    consumer_username = request.headers.get("X-Consumer-Username")
+    if "jwt" in request.query_params:
+        return None
     authorization = request.headers.get("Authorization")
     if authorization:
-        parts = authorization.split(" ")
-        if len(parts) != 2:
-            return None
-        # Verification is performed by kong (reverse proxy),
-        # therefore the token is not verified a second time so that the secret is only stored there.
         try:
-            result = jwt.decode(parts[1], options={"verify_signature": False})
-        except jwt.InvalidTokenError:
+            result = verify_authorization_header(authorization)
+        except TokenError:
             return None
         return result.get("email")
+    consumer_username = request.headers.get("X-Consumer-Username")
     if consumer_username and consumer_username != "anonymous":
         return consumer_username
     return None

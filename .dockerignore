@@ -29,3 +29,7 @@ Thumbs.db
 *.log
 logs/
 log/
+
+# Git, secrets and local database dumps
+.env.*
+dump.rdb
